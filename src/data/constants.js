@@ -15,6 +15,7 @@ export const networkIdColor = "text-rose-500";
 export const geometricColor = "text-fuchsia-500";
 export const vectorColor = "text-slate-500";
 export const otherColor = "text-zinc-500";
+export const primeColor = "text-amber-500";
 export const dateColor = "text-cyan-500";
 export const tableHeaderHeight = 50;
 export const tableWidth = 220;
