@@ -10,6 +10,7 @@ import {
   intColor,
   networkIdColor,
   otherColor,
+  primeColor,
   stringColor,
   vectorColor,
 } from "./constants";
@@ -18,6 +19,16 @@ import { DB } from "./constants";
 const intRegex = /^-?\d*$/;
 const doubleRegex = /^-?\d*.?\d+$/;
 const binaryRegex = /^[01]+$/;
+
+export function isPrime(n) {
+  if (!Number.isInteger(n) || n < 2) return false;
+  if (n === 2) return true;
+  if (n % 2 === 0) return false;
+  for (let i = 3; i <= Math.sqrt(n); i += 2) {
+    if (n % i === 0) return false;
+  }
+  return true;
+}
 
 /* eslint-disable no-unused-vars */
 const defaultTypesBase = {
@@ -345,6 +356,19 @@ const defaultTypesBase = {
     isSized: false,
     hasPrecision: false,
     noDefault: true,
+  },
+  MYPRIMETYPE: {
+    type: "MYPRIMETYPE",
+    color: primeColor,
+    checkDefault: (field) => {
+      if (!intRegex.test(field.default)) return false;
+      const num = Number.parseInt(field.default);
+      return isPrime(num);
+    },
+    hasCheck: true,
+    isSized: false,
+    hasPrecision: false,
+    canIncrement: false,
   },
 };
 

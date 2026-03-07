@@ -18,6 +18,7 @@ import {
   useEnums,
 } from "../hooks";
 import FloatingControls from "./FloatingControls";
+import StatsBox from "./StatsBox";
 import { Button, Modal, Tag } from "@douyinfe/semi-ui";
 import { IconAlertTriangle } from "@douyinfe/semi-icons";
 import { useTranslation } from "react-i18next";
@@ -513,6 +514,7 @@ export default function WorkSpace() {
               <FloatingControls />
             </div>
           )}
+          <StatsBox />
         </div>
       </div>
       <Modal
